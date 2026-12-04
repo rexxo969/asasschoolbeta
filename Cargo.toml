@@ -1,0 +1,42 @@
+[package]
+name = "ulangan"
+version = "0.3.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[build-dependencies]
+argon2 = "0.5"
+
+[dependencies]
+argon2 = "0.5"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["android-native-activity"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["x11"] }
+
+[profile.dev]
+opt-level = "s"
+strip = true
+
+[package.metadata.android]
+package = "id.sekolah.ulangan"
+apk_name = "ulangan"
+build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
+
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 34
+
+[package.metadata.android.application]
+label = "Ruang Ujian"
+
+[package.metadata.android.application.activity]
+orientation = "portrait"
+resizeable_activity = false
+launch_mode = "singleTask"
